@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCEANSHIELD – Smart Ocean Safety</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="OceanShield is a premium crowdsourced ocean safety and analytics dashboard.">
+  <meta name="keywords" content="ocean safety, marine, dashboard, crowdsourcing, hazard reporting, SaaS">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Custom Glassmorphic Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       PAGE 1 — SPLASH SCREEN
+       ====================================================================== -->
+  <section id="page-splash" class="splash-container">
+    <!-- Animated Ocean Waves BG -->
+    <div class="ocean-waves-bg">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none" class="svg-full-size">
+        <path class="wave-svg-path wave-back" d="M0,96L120,112C240,128,480,160,720,160C960,160,1200,128,1320,112L1440,96L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z"></path>
+        <path class="wave-svg-path wave-middle" d="M0,192L80,186.7C160,181,320,171,480,181.3C640,192,800,224,960,224C1120,224,1280,192,1360,176L1440,160L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+        <path class="wave-svg-path wave-front" d="M0,256L60,245.3C120,235,240,213,360,218.7C480,224,600,256,720,256C840,256,960,224,1080,213.3C1200,203,1320,213,1380,218.7L1440,224L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+      </svg>
+    </div>
+
+    <!-- Lighthouse Graphic -->
+    <div class="lighthouse-graphic">
+      <div class="lighthouse-beam-light"></div>
+      <svg viewBox="0 0 100 200" class="svg-full-size">
+        <path d="M 40,200 L 46,50 L 54,50 L 60,200 Z" fill="#0b1e3d" stroke="#00d2ff" stroke-width="1.5"></path>
+        <rect x="44" y="40" width="12" height="10" fill="#00d2ff" rx="1"></rect>
+        <polygon points="40,40 50,20 60,40" fill="#081026" stroke="#00d2ff" stroke-width="1.5"></polygon>
+        <circle cx="50" cy="30" r="5" fill="#ffffff" class="svg-circle-glow"></circle>
+      </svg>
+    </div>
+
+    <!-- Header Logo Row -->
+    <div class="splash-logo-row">
+      <i class="fa-solid fa-shield-halved text-cyan"></i>
+      <span>OCEAN<span class="gradient-text-blue">SHIELD</span></span>
+    </div>
+
+    <!-- Content Center -->
+    <div class="splash-content-center">
+      <h1 class="splash-title-huge">OCEANSHIELD</h1>
+      <h2 class="splash-subtitle">Smart Ocean Safety</h2>
+      <p class="splash-description">
+        Crowdsourced Ocean Monitoring. Smarter Alerts. Safer Seas. Track marine anomalies, storm surges, oil leaks, and share live safety parameters within coastal communities.
+      </p>
+      <div class="splash-cta-row">
+        <button class="btn btn-premium-gradient btn-lg" onclick="navigateTo('login')">
+          Get Started <i class="fa-solid fa-arrow-right ms-2"></i>
+        </button>
+        <button class="btn btn-premium-outline btn-lg" onclick="scrollToStats()">
+          Learn More <i class="fa-solid fa-circle-info ms-2"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Stats Cards -->
+    <div class="splash-stats-row container" id="splash-stats-target">
+      <div class="glass-panel splash-stat-card">
+        <div class="splash-stat-num">45,280+</div>
+        <div class="widget-label mt-1">Community Members</div>
+      </div>
+      <div class="glass-panel splash-stat-card">
+        <div class="splash-stat-num" id="splash-active-alerts-val">14</div>
+        <div class="widget-label mt-1">Active Alerts</div>
+      </div>
+      <div class="glass-panel splash-stat-card">
+        <div class="splash-stat-num">98.6%</div>
+        <div class="widget-label mt-1">Reports Verified</div>
+      </div>
+      <div class="glass-panel splash-stat-card">
+        <div class="splash-stat-num">350+</div>
+        <div class="widget-label mt-1">Coastal Locations</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       PAGE 2 — LOGIN / SIGNUP
+       ====================================================================== -->
+  <section id="page-login" class="auth-page-container hidden">
+    <div class="glass-panel auth-glass-box">
+      <!-- Left Feature Info -->
+      <div class="auth-left-banner">
+        <div>
+          <div class="sidebar-logo text-start mb-4">
+            <i class="fa-solid fa-shield-halved text-cyan"></i>
+            <span>OCEAN<span class="gradient-text-blue">SHIELD</span></span>
+          </div>
+          <h2 class="auth-banner-title">Welcome Back!</h2>
+          <p class="text-muted">Enter the secure network to monitor real-time sea hazards and collaborate with maritime responders.</p>
+          <ul class="auth-feature-list">
+            <li class="auth-feature-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Report Hazards Immediately</span>
+            </li>
+            <li class="auth-feature-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Get Instant Smart Alerts</span>
+            </li>
+            <li class="auth-feature-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Stay Safe In Navigable Channels</span>
+            </li>
+            <li class="auth-feature-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Protect Oceans and Ecosystems</span>
+            </li>
+          </ul>
+        </div>
+        <div class="text-muted small">
+          &copy; 2026 OceanShield Portal. All rights reserved.
+        </div>
+      </div>
+
+      <!-- Right Auth Form -->
+      <div class="auth-right-form">
+        <div class="auth-nav-tabs">
+          <button class="auth-tab-link active" id="tab-login" onclick="toggleAuthTab('login')">Login</button>
+          <button class="auth-tab-link" id="tab-signup" onclick="toggleAuthTab('signup')">Sign Up</button>
+        </div>
+
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+          <div class="mb-3">
+            <label class="form-label text-light mb-1 small" for="auth-email">Email Address</label>
+            <input type="email" id="auth-email" class="form-control glass-input" placeholder="Enter your email" required value="reporter@oceanshield.org">
+          </div>
+          <div class="mb-4">
+            <label class="form-label text-light mb-1 small" for="auth-password">Password</label>
+            <input type="password" id="auth-password" class="form-control glass-input" placeholder="••••••••" required value="password123">
+          </div>
+          <button type="submit" class="btn btn-premium-gradient w-100" id="auth-submit-btn">Login</button>
+        </form>
+
+        <div class="text-center my-3 text-muted small">— Or connect with —</div>
+        <div class="social-login-row">
+          <button class="btn btn-social" onclick="simulateSocialAuth('Google')">
+            <i class="fa-brands fa-google text-danger"></i> Google Login
+          </button>
+          <button class="btn btn-social" onclick="simulateSocialAuth('Facebook')">
+            <i class="fa-brands fa-facebook text-primary"></i> Facebook Login
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       DASHBOARD WORKSPACE (PAGES 3 - 9 INNER CONTAINERS)
+       ====================================================================== -->
+  <div id="dashboard-workspace" class="dashboard-wrapper hidden">
+    <!-- LEFT SIDEBAR -->
+    <aside class="dashboard-sidebar" id="dashboard-sidebar-drawer">
+      <div>
+        <div class="sidebar-logo">
+          <i class="fa-solid fa-shield-halved text-cyan"></i>
+          <span>OCEAN<span class="gradient-text-blue">SHIELD</span></span>
+        </div>
+        
+        <ul class="sidebar-nav-list">
+          <li class="sidebar-nav-item">
+            <button class="active" id="btn-nav-home" onclick="switchDashboardTab('home')">
+              <i class="fa-solid fa-chart-line"></i> Home
+            </button>
+          </li>
+          <li class="sidebar-nav-item">
+            <button id="btn-nav-map" onclick="switchDashboardTab('map')">
+              <i class="fa-solid fa-map-location-dot"></i> Map
+            </button>
+          </li>
+          <li class="sidebar-nav-item">
+            <button id="btn-nav-report" onclick="switchDashboardTab('report')">
+              <i class="fa-solid fa-triangle-exclamation"></i> Report
+            </button>
+          </li>
+          <li class="sidebar-nav-item">
+            <button id="btn-nav-alerts" onclick="switchDashboardTab('alerts')">
+              <i class="fa-solid fa-bell"></i> Alerts
+            </button>
+          </li>
+          <li class="sidebar-nav-item">
+            <button id="btn-nav-community" onclick="switchDashboardTab('community')">
+              <i class="fa-solid fa-users"></i> Community
+            </button>
+          </li>
+          <li class="sidebar-nav-item">
+            <button id="btn-nav-profile" onclick="switchDashboardTab('profile')">
+              <i class="fa-solid fa-user-gear"></i> Profile
+            </button>
+          </li>
+          <li class="sidebar-nav-item">
+            <button id="btn-nav-settings" onclick="switchDashboardTab('settings')">
+              <i class="fa-solid fa-sliders"></i> Settings
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar" id="user-avatar-text">JD</div>
+          <div>
+            <div class="text-white font-weight-bold small" id="user-display-name">Dilshad Shaik</div>
+            <span class="risk-badge risk-low py-0 px-2 mt-1" id="user-role-badge">Reporter</span>
+          </div>
+        </div>
+        <button class="btn btn-premium-outline btn-sm w-100 mt-3" onclick="handleLogout()">
+          <i class="fa-solid fa-right-from-bracket me-2"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN PLATFORM WORKSPACE -->
+    <main class="dashboard-main-viewport">
+      <!-- TOP NAVIGATION BAR -->
+      <header class="dashboard-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="hamburger-btn" onclick="toggleMobileSidebar()" aria-label="Toggle Sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h2 class="h5 mb-0 text-white font-weight-bold" id="topbar-view-title">SaaS Console Home</h2>
+        </div>
+
+        <div class="topbar-right-controls">
+          <!-- Live Status Indicator -->
+          <div class="d-none d-md-flex align-items-center gap-2">
+            <span class="bg-emerald rounded-circle status-indicator"></span>
+            <span class="text-muted small">Live System Feed</span>
+          </div>
+
+          <!-- Notification Icon & Bell -->
+          <div class="position-relative">
+            <button class="notification-bell-btn" onclick="toggleNotificationDropdown()" aria-label="Alerts Dropdown">
+              <i class="fa-solid fa-bell"></i>
+              <span class="bell-unread-dot" id="bell-badge"></span>
+            </button>
+            <div class="bell-dropdown-container" id="bell-dropdown-box">
+              <div class="bell-dropdown-header">
+                <span class="text-white font-weight-bold small">System Notifications</span>
+                <button class="btn btn-link btn-sm text-cyan p-0 text-decoration-none" onclick="clearNotifLogs()">Clear</button>
+              </div>
+              <div class="bell-dropdown-list" id="bell-notif-list-target">
+                <!-- Filled dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- SCROLLABLE DASHBOARD VIEW WRAPPER -->
+      <div class="dashboard-content-scroll" id="dash-scroll-viewport">
+
+        <!-- ======================================================================
+             PAGE 3 — DASHBOARD (HOME)
+             ====================================================================== -->
+        <div id="tab-content-home" class="tab-view-container">
+          <div class="dashboard-title-row">
+            <div>
+              <h3 class="h3 font-weight-bold text-white mb-1">Ocean Safety Dashboard</h3>
+              <p class="text-muted mb-0">Overview of currents telemetry, reported incidents, and community validation state.</p>
+            </div>
+          </div>
+
+          <!-- Metrics grid -->
+          <div class="dashboard-grid-4">
+            <div class="glass-panel stat-card-widget">
+              <div class="widget-left">
+                <div class="widget-val" id="card-active-hazards">14</div>
+                <div class="widget-label">Active Hazards</div>
+              </div>
+              <div class="widget-right-icon stat-icon-red">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+            </div>
+            <div class="glass-panel stat-card-widget">
+              <div class="widget-left">
+                <div class="widget-val" id="card-reports-today">8</div>
+                <div class="widget-label">Reports Today</div>
+              </div>
+              <div class="widget-right-icon stat-icon-orange">
+                <i class="fa-solid fa-file-invoice"></i>
+              </div>
+            </div>
+            <div class="glass-panel stat-card-widget">
+              <div class="widget-left">
+                <div class="widget-val" id="card-verified-reports">12</div>
+                <div class="widget-label">Verified Reports</div>
+              </div>
+              <div class="widget-right-icon stat-icon-emerald">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+            </div>
+            <div class="glass-panel stat-card-widget">
+              <div class="widget-left">
+                <div class="widget-val">102</div>
+                <div class="widget-label">Users Online</div>
+              </div>
+              <div class="widget-right-icon stat-icon-cyan">
+                <i class="fa-solid fa-users"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map and list columns -->
+          <div class="dash-layout-columns">
+            <div class="glass-panel p-3">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="h5 mb-0 text-white font-weight-bold"><i class="fa-solid fa-map-location-dot me-2 text-cyan"></i>Interactive Ocean Map</h4>
+                <button class="btn btn-premium-outline btn-sm py-1" onclick="switchDashboardTab('map')">Expand Map</button>
+              </div>
+              <div class="map-canvas-container">
+                <div id="map-dashboard" class="leaflet-map-element"></div>
+              </div>
+            </div>
+
+            <div class="glass-panel p-3">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="h5 mb-0 text-white font-weight-bold"><i class="fa-solid fa-rectangle-list me-2 text-cyan"></i>Recent Hazards</h4>
+                <button class="btn btn-premium-outline btn-sm py-1" onclick="switchDashboardTab('alerts')">View Alerts</button>
+              </div>
+              <div class="recent-hazards-panel" id="recent-hazards-panel-target">
+                <!-- Dynamically loaded list of hazard cards (waves, oil spills, debris) -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ======================================================================
+             PAGE 3 SUB-VIEW — EXPANDED LARGE MAP VIEW
+             ====================================================================== -->
+        <div id="tab-content-map" class="tab-view-container hidden">
+          <div class="glass-panel p-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+              <div>
+                <h3 class="h4 text-white font-weight-bold mb-1">GIS Maritime Map View</h3>
+                <p class="text-muted small mb-0">Use filters below to isolate specific incident coordinates.</p>
+              </div>
+              <div class="d-flex gap-2">
+                < select class="form-select glass-input py-1 px-3" style="width: auto;" id="map-filter-dropdown" onchange="applyMapCategoryFilters()">
+                  <option value="all">All Category Types</option>
+                  <option value="waves">High Waves</option>
+                  <option value="oilspill">Oil Spill</option>
+                  <option value="debris">Floating Debris</option>
+                </select>
+              </div>
+            </div>
+            <div class="map-canvas-container height-550px">
+              <div id="map-large" class="leaflet-map-element"></div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ======================================================================
+             PAGE 4 — HAZARD DETAILS
+             ====================================================================== -->
+        <div id="tab-content-details" class="tab-view-container hidden">
+          <button class="btn btn-premium-outline btn-sm mb-4" onclick="switchDashboardTab('home')">
+            <i class="fa-solid fa-chevron-left me-2"></i> Return to Dashboard
+          </button>
+
+          <div class="detail-layout-container" id="details-view-target">
+            <!-- Details info loading dynamically -->
+          </div>
+        </div>
+
+
+        <!-- ======================================================================
+             PAGE 5 & 6 — COMMUNITY (POLLS & CHAT MESSENGER)
+             ====================================================================== -->
+        <div id="tab-content-community" class="tab-view-container hidden">
+          <div class="community-grid-split">
+            <!-- Left Side: Community Poll -->
+            <div class="glass-panel community-poll-box">
+              <h4 class="h5 mb-1 text-white font-weight-bold"><i class="fa-solid fa-square-poll-vertical me-2 text-cyan"></i>Community Opinion</h4>
+              <p class="text-muted small">Real-time surveys regarding regional sea weather status verification.</p>
+
+              <div class="glass-panel p-3 mt-2">
+                <h5 class="h6 text-white font-weight-bold mb-3" id="poll-title-target">"What is the current risk level near Kochi Breakwater?"</h5>
+                
+                <div class="poll-progress-group">
+                  <div class="poll-progress-row">
+                    <div class="poll-progress-labels">
+                      <span>Low Risk</span>
+                      <span id="lbl-poll-low">0%</span>
+                    </div>
+                    <div class="poll-progress-bar-container">
+                      <div class="poll-progress-fill bg-success" id="bar-poll-low"></div>
+                    </div>
+                  </div>
+                  <div class="poll-progress-row">
+                    <div class="poll-progress-labels">
+                      <span>Medium Risk</span>
+                      <span id="lbl-poll-medium">0%</span>
+                    </div>
+                    <div class="poll-progress-bar-container">
+                      <div class="poll-progress-fill bg-warning" id="bar-poll-medium"></div>
+                    </div>
+                  </div>
+                  <div class="poll-progress-row">
+                    <div class="poll-progress-labels">
+                      <span>High Risk</span>
+                      <span id="lbl-poll-high">0%</span>
+                    </div>
+                    <div class="poll-progress-bar-container">
+                      <div class="poll-progress-fill bg-danger" id="bar-poll-high"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-4 d-flex justify-content-between align-items-center">
+                  <div class="text-muted small">Total Votes: <span class="text-white font-weight-bold" id="poll-votes-total">0</span></div>
+                  <button class="btn btn-premium-gradient btn-sm" id="btn-results-poll" onclick="castPollOpinion()">
+                    <i class="fa-solid fa-square-poll-horizontal me-2"></i>Vote High Risk
+                  </button>
+                </div>
+              </div>
+
+              <!-- Previous Polls Card -->
+              <div class="glass-panel p-3">
+                <h5 class="h6 text-white font-weight-bold mb-2">Recent Poll Archives</h5>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="text-muted small">"Slick dispersal rate near Vizag Port Basin"</span>
+                  <button class="btn btn-premium-outline btn-sm py-1" onclick="alert('Results: Dispersing (72%), Static (20%), Expanding (8%)')">View Results</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Messenger Style Chat -->
+            <div class="glass-panel p-0">
+              <div class="chat-messenger-widget">
+                <!-- Chat Sidebar channels -->
+                <div class="chat-sidebar-channels">
+                  <div class="px-3 mb-3 text-white font-weight-bold small uppercase text-muted tracking-wider font-size-75">CHANNELS</div>
+                  <button class="chat-channel-item active" onclick="selectChatRoom('watch')" id="btn-room-watch">
+                    <i class="fa-solid fa-tower-observation me-2"></i> Coastal Watch
+                  </button>
+                  <button class="chat-channel-item" onclick="selectChatRoom('fishermen')" id="btn-room-fishermen">
+                    <i class="fa-solid fa-anchor me-2"></i> Fishermen
+                  </button>
+                  <button class="chat-channel-item" onclick="selectChatRoom('divers')" id="btn-room-divers">
+                    <i class="fa-solid fa-person-swimming me-2"></i> Divers
+                  </button>
+                  <button class="chat-channel-item" onclick="selectChatRoom('safety')" id="btn-room-safety">
+                    <i class="fa-solid fa-kit-medical me-2"></i> Beach Safety
+                  </button>
+                  
+                  <div class="mt-auto px-3 pt-3 border-top border-secondary">
+                    <div class="text-muted small"><i class="fa-solid fa-users text-cyan me-1"></i> <span id="online-users-count">102</span> Online</div>
+                  </div>
+                </div>
+
+                <!-- Chat Messages workspace -->
+                <div class="chat-main-window">
+                  <div class="chat-header-bar">
+                    <h5 class="h6 mb-0 text-white font-weight-bold" id="chat-header-title-target">Coastal Watch Group</h5>
+                  </div>
+                  
+                  <div class="chat-messages-scroll" id="chat-messages-scroll-target">
+                    <!-- Loaded dynamically -->
+                  </div>
+
+                  <div class="chat-input-toolbar">
+                    <button class="btn btn-premium-outline px-3 py-2 btn-sm" onclick="insertChatEmoji()" title="Add Emoji">
+                      <i class="fa-regular fa-face-smile"></i>
+                    </button>
+                    <input type="text" id="chat-type-input" class="form-control glass-input py-2" placeholder="Send a message to group..." onkeydown="handleChatInputKey(event)">
+                    <button class="btn btn-premium-gradient px-3 py-2 btn-sm" onclick="sendChatMessage()" aria-label="Send message">
+                      <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ======================================================================
+             PAGE 7 — REPORT HAZARD
+             ====================================================================== -->
+        <div id="tab-content-report" class="tab-view-container hidden">
+          <div class="report-grid-columns">
+            <!-- Form column -->
+            <div class="glass-panel p-4">
+              <h4 class="h5 mb-3 text-white font-weight-bold"><i class="fa-solid fa-file-pen me-2 text-cyan"></i>Submit Ocean Hazard</h4>
+              
+              <form id="report-incident-form" onsubmit="submitHazardReport(event)">
+                <div class="mb-3">
+                  <label class="form-label text-light mb-1 small">Location Search</label>
+                  <div class="input-group">
+                    <input type="text" id="report-search-input" class="form-control glass-input" placeholder="e.g. Kochi Harbour reef">
+                    <button class="btn btn-premium-outline py-2" type="button" onclick="performLocationTextSearch()">Search</button>
+                  </div>
+                </div>
+
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label text-light mb-1 small" for="report-hazard-type">Hazard Type</label>
+                    <select id="report-hazard-type" class="form-select glass-input" required>
+                      <option value="High Waves">High Waves</option>
+                      <option value="Oil Spill">Oil Spill</option>
+                      <option value="Floating Debris">Floating Debris</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label text-light mb-1 small" for="report-risk-level">Risk Level</label>
+                    <select id="report-risk-level" class="form-select glass-input" required>
+                      <option value="High">High Risk</option>
+                      <option value="Medium">Medium Risk</option>
+                      <option value="Low">Low Risk</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label text-light mb-1 small" for="report-description">Hazard Description</label>
+                  <textarea id="report-description" class="form-control glass-input" rows="4" placeholder="Detail the sea wave heights, spread, visual coordinates, or vessels affected..." required></textarea>
+                </div>
+
+                <div class="row mb-4">
+                  <div class="col-md-6">
+                    <label class="form-label text-light mb-1 small" for="report-lat-val">Latitude (Coordinates)</label>
+                    <input type="text" id="report-lat-val" class="form-control glass-input" required readonly>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label text-light mb-1 small" for="report-lng-val">Longitude (Coordinates)</label>
+                    <input type="text" id="report-lng-val" class="form-control glass-input" required readonly>
+                  </div>
+                </div>
+
+                <div class="d-flex gap-3">
+                  <button type="submit" class="btn btn-premium-gradient flex-grow-1">Submit Hazard</button>
+                  <button type="button" class="btn btn-premium-outline" onclick="resetReportIncidentForm()">Reset</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Upload and map picker column -->
+            <div class="d-flex flex-column gap-3">
+              <!-- Drag and drop zone -->
+              <div class="glass-panel drag-drop-upload-box" id="upload-drag-zone">
+                <input type="file" id="upload-file-input" class="d-none" accept="image/*,video/*" onchange="handleFileUploadSelect(event)" aria-label="Upload media file">
+                <div class="media-preview-container" id="upload-preview-layer" hidden>
+                  <img src="#" id="upload-preview-image" class="media-preview-img" alt="Media preview">
+                  <button class="remove-preview-btn" onclick="clearUploadFilePreview(event)"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="py-3">
+                  <i class="fa-solid fa-cloud-arrow-up upload-icon-pulse"></i>
+                  <h5 class="text-white font-weight-bold mb-1">Drag & Drop Incident Media</h5>
+                  <p class="text-muted small mb-0">Upload Photo or Video. Max size 20MB</p>
+                </div>
+              </div>
+
+              <!-- Map picker selector -->
+              <div class="glass-panel p-3">
+                <div class="text-white font-weight-bold mb-2 small"><i class="fa-solid fa-map-pin text-cyan me-1"></i>Pinpoint Coordinates on Map</div>
+                <div class="report-picker-map-box">
+                  <div id="map-picker" class="leaflet-map-element"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ======================================================================
+             PAGE 8 — VERIFICATION HUB
+             ====================================================================== -->
+        <div id="tab-content-verification" class="tab-view-container hidden">
+          <button class="btn btn-premium-outline btn-sm mb-4" onclick="switchDashboardTab('alerts')">
+            <i class="fa-solid fa-chevron-left me-2"></i> Return to Alerts
+          </button>
+
+          <div class="verification-status-grid">
+            <div class="glass-panel p-4 d-flex flex-column justify-content-between">
+              <div>
+                <h4 class="h5 mb-1 text-white font-weight-bold">Consensus Validation Report</h4>
+                <p class="text-muted small">Security checks, telemetry audits, and responder cross-references.</p>
+                
+                <div class="mt-4">
+                  <div class="text-muted mb-2 small">Report Verification Progress</div>
+                  <div class="progress mb-2 progress-container">
+                    <div class="progress-bar bg-success progress-bar-full" role="progressbar" id="verification-progress-fill" aria-label="Verification Progress"></div>
+                  </div>
+                  <div class="text-white font-weight-bold small" id="verification-progress-status-label">Validation score: 100% (High Consensus)</div>
+                </div>
+
+                <div class="glass-panel p-3 mt-4 glass-subtle">
+                  <div class="row g-3">
+                    <div class="col-6">
+                      <span class="text-muted small block">Incident Reference</span>
+                      <strong class="text-white d-block" id="verif-ref-id">#OS-9402</strong>
+                    </div>
+                    <div class="col-6">
+                      <span class="text-muted small block">Region Coordinates</span>
+                      <strong class="text-white d-block" id="verif-coords">9.931N, 76.267E</strong>
+                    </div>
+                    <div class="col-12">
+                      <span class="text-muted small block">Incident Name</span>
+                      <strong class="text-white d-block" id="verif-title">High Waves Surge</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-top border-secondary">
+                <button class="btn btn-premium-outline btn-sm w-100" id="btn-admin-verify" onclick="adminOverrideVerification()">
+                  <i class="fa-solid fa-shield-check me-2"></i>Authority Force Validation (Spam Filter)
+                </button>
+              </div>
+            </div>
+
+            <!-- Verification Green checklist card -->
+            <div class="d-flex flex-column gap-4">
+              <!-- Large green card banner -->
+              <div class="verified-big-green-card" id="card-verified-seal">
+                <div class="verified-seal-circle">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 class="h4 text-white font-weight-bold mb-0">100% VERIFIED</h3>
+                <p class="text-white-50 small mb-0 text-center">Verified by GPS coordinates, computer vision analysis, and coastal authority consent.</p>
+              </div>
+
+              <!-- Steps checklist -->
+              <div class="glass-panel timeline-checklist-card">
+                <h5 class="h6 text-white font-weight-bold mb-4">Verification Checkpoints</h5>
+                
+                <div class="timeline-checklist-group">
+                  <div class="timeline-check-item">
+                    <div class="timeline-check-icon active" id="chk-step-gps">
+                      <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div class="timeline-check-details">
+                      <h4>GPS Verified</h4>
+                      <p>Report coordinates match validated spatial telemetry vectors and adjacent wave sensor arrays.</p>
+                    </div>
+                  </div>
+
+                  <div class="timeline-check-item">
+                    <div class="timeline-check-icon active" id="chk-step-photo">
+                      <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div class="timeline-check-details">
+                      <h4>Photo Verified</h4>
+                      <p>Uploaded image matches neural classification criteria with correct metadata properties.</p>
+                    </div>
+                  </div>
+
+                  <div class="timeline-check-item">
+                    <div class="timeline-check-icon active" id="chk-step-auth">
+                      <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div class="timeline-check-details">
+                      <h4>Authority Verified</h4>
+                      <p>National Command desk reviewed the hazard profile and generated navigable channel warning flags.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ======================================================================
+             PAGE 9 — ALERTS
+             ====================================================================== -->
+        <div id="tab-content-alerts" class="tab-view-container hidden">
+          <div class="alerts-hub-layout">
+            <!-- Left scrollable alerts list -->
+            <div class="glass-panel p-3">
+              <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                <h4 class="h5 mb-0 text-white font-weight-bold"><i class="fa-solid fa-list-check me-2 text-cyan"></i>Navigational Alerts Feed</h4>
+                <select class="form-select glass-input py-1 px-3 form-filter-auto" id="alerts-filter-risk" onchange="renderAlertsList()" aria-label="Filter alerts by risk level">
+                  <option value="all">All Risk Levels</option>
+                  <option value="High">🔴 High Risk</option>
+                  <option value="Medium">🟠 Medium Risk</option>
+                  <option value="Low">🔵 Low Risk</option>
+                </select>
+              </div>
+              <div class="alerts-list-scroll" id="alerts-list-target">
+                <!-- Dynamically loaded list of alert cards -->
+              </div>
+            </div>
+
+            <!-- Right map preview and info -->
+            <div class="d-flex flex-column gap-3">
+              <div class="glass-panel p-3">
+                <div class="text-white font-weight-bold mb-2 small"><i class="fa-solid fa-location-crosshairs text-cyan me-1"></i>Selected Alert Location</div>
+                <div class="alert-preview-map-box">
+                  <div id="map-alert-preview" class="leaflet-map-element"></div>
+                </div>
+              </div>
+
+              <!-- Quick info card -->
+              <div class="glass-panel p-4" id="alert-quick-preview-info-box">
+                <div class="text-center py-4">
+                  <i class="fa-solid fa-location-dot text-muted mb-2 icon-2rem"></i>
+                  <p class="text-muted small mb-0">Select an alert from the left column to view coordinates on map and review consensus reports.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ======================================================================
+             MOCK PAGES — PROFILE & SETTINGS
+             ====================================================================== -->
+        <div id="tab-content-profile" class="tab-view-container hidden">
+          <div class="glass-panel p-4 max-width-600">
+            <h4 class="h5 text-white font-weight-bold mb-4"><i class="fa-solid fa-id-card text-cyan me-2"></i>Reporter Profile</h4>
+            <div class="mb-3">
+              <label class="form-label text-light mb-1 small" for="profile-name-input">Display Name</label>
+              <input type="text" id="profile-name-input" class="form-control glass-input" value="Dilshad Shaik">
+            </div>
+            <div class="mb-4">
+              <label class="form-label text-light mb-1 small" for="profile-role-input">Role Clearance</label>
+              <select id="profile-role-input" class="form-select glass-input" onchange="updateProfileClearanceRole()">
+                <option value="Reporter">Reporter (Vessel Volunteer)</option>
+                <option value="Authority">Authority (Coast Guard Commander)</option>
+              </select>
+            </div>
+            <button class="btn btn-premium-gradient w-100" onclick="saveProfileDetails()">Save Profile Details</button>
+          </div>
+        </div>
+
+        <div id="tab-content-settings" class="tab-view-container hidden">
+          <div class="glass-panel p-4 max-width-600">
+            <h4 class="h5 text-white font-weight-bold mb-4"><i class="fa-solid fa-sliders text-cyan me-2"></i>Platform Configuration Settings</h4>
+            
+            <div class="mb-3">
+              <label class="form-label text-light mb-1 d-block small" for="setting-notif">Alert Notifications Frequency</label>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="setting-notif" id="notif-realtime" checked>
+                <label class="form-check-label text-white-50 small" for="notif-realtime">Real-Time</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="setting-notif" id="notif-digest">
+                <label class="form-check-label text-white-50 small" for="notif-digest">Hourly Digest</label>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label text-light mb-1 d-block small">Automated Verification Threshold</label>
+              <input type="range" class="form-range" min="50" max="100" value="80" id="setting-verify-range" aria-label="Verification threshold">
+              <div class="d-flex justify-content-between text-muted small mt-1">
+                <span>50% Consensus</span>
+                <span>80% Recommended</span>
+                <span>100% Authority Only</span>
+              </div>
+            </div>
+
+            <button class="btn btn-premium-gradient w-100" onclick="alert('Configuration updated successfully!')">Save Configurations</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       SCRIPTS & DEPENDENCIES
+       ====================================================================== -->
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Application JS Controller -->
+  <script src="app.js"></script>
+</body>
+</html>
+
